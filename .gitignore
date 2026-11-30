@@ -1,0 +1,17 @@
+/*
+!/.gitignore
+!/README.md
+!/Package.swift
+!/Sources/
+!/Tests/
+!/scripts/
+!/Resources/
+/Resources/*
+!/Resources/Info.plist
+!/Resources/AppIcon-1024.png
+!/Resources/AppIcon.icns
+
+.DS_Store
+.env
+.env.*
+*.log
