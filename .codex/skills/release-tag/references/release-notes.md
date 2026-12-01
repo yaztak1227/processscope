@@ -24,4 +24,4 @@ One sentence describing the main user benefit.
 
 Remove empty sections. For an initial release, a `Features` section can replace `Fixes` and `Improvements`. State the supported macOS version and whether the release supplies source code or a verified installer.
 
-Commit the notes before tagging. After the build succeeds, publish that file as the release body. Add a `Downloads` section only for files actually attached to that release; temporary CI artifacts are not release downloads. Verify every link and do not list an unverified platform, installer, notarization, or performance improvement.
+Commit the notes before tagging. The tag-triggered Release workflow uses that file as the release body and appends a `Downloads` section after both native builds pass. It attaches Apple Silicon and Intel ZIPs and SHA-256 files before publishing the draft. Temporary artifacts from manual workflow runs are not release downloads. Verify every asset, checksum, and link, and keep GitLab notes linked to the verified GitHub downloads. Do not list an unverified platform, installer, notarization, or performance improvement.

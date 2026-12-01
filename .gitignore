@@ -1,5 +1,10 @@
 /*
 !/.gitignore
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/release.yml
 !/README.md
 !/README.ja.md
 !/Package.swift

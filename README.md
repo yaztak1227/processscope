@@ -58,7 +58,11 @@ Pausing keeps the last values visible. On resume, measurement baselines reset be
 
 ## Get Started
 
-Install Swift 5.9 or later and the macOS SDK / Command Line Tools, then build and open the app:
+Starting with the next version after v0.1.0, [GitHub Releases](https://github.com/yaztak1227/processscope/releases) will provide apps built by GitHub Actions for macOS 13 or later. Download the `macos-arm64.zip` asset for Apple Silicon or `macos-x86_64.zip` for Intel, unzip it, and move `ProcessScope.app` to Applications. Each ZIP has a matching SHA-256 checksum file.
+
+These builds use ad-hoc signing; they are not Developer ID signed or notarized. macOS may require approval before opening them. v0.1.0 provides source code only.
+
+To build from source, install Swift 5.9 or later and the macOS SDK / Command Line Tools, then run:
 
 ```sh
 git clone https://github.com/yaztak1227/processscope.git

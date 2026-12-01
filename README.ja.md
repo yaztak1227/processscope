@@ -58,7 +58,11 @@ GPU指標の取得可否はOSとGPUに依存します。取得できない値は
 
 ## 起動する
 
-Swift 5.9以降とmacOS SDK / Command Line Toolsを用意し、ビルドして起動します。
+v0.1.0の次のバージョンから、[GitHub Releases](https://github.com/yaztak1227/processscope/releases)でGitHub Actionsがビルドしたアプリを配布します。macOS 13以降で、Apple Siliconは `macos-arm64.zip`、Intelは `macos-x86_64.zip` のファイルを選んでください。展開した `ProcessScope.app` を「アプリケーション」に移して起動します。各ZIPには、照合用のSHA-256チェックサムファイルも付属します。
+
+配布アプリはad-hoc署名で、Developer ID署名・公証は行っていません。macOSで起動の承認が必要になる場合があります。v0.1.0はソースコードのみの公開です。
+
+ソースからビルドする場合は、Swift 5.9以降とmacOS SDK / Command Line Toolsを用意し、次を実行します。
 
 ```sh
 git clone https://github.com/yaztak1227/processscope.git
