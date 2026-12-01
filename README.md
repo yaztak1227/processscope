@@ -1,10 +1,64 @@
 # ProcessScope
 
-macOS 13以降で動作するプロセス監視アプリです。CPU・GPU・メモリの使用状況と、プロセスの親子関係を確認できます。
+**日本語版:** [README.ja.md](README.ja.md)
 
-## ビルドと起動
+ProcessScope is a desktop process monitor for macOS. See CPU, GPU, and memory usage, explore parent–child relationships, and follow selected processes over time in one focused window.
 
-Swift 5.9以降、macOS SDKとCommand Line Toolsが必要です。外部パッケージへの依存はありません。
+![ProcessScope application overview with fictional demo processes](docs/images/processscope-overview.jpg)
+
+The screenshots use fictional demo data. No real processes, account names, or command lines were captured. The current app interface is Japanese.
+
+## Desktop Workspace
+
+ProcessScope keeps the process list, resource tabs, details, and whole-Mac usage meters together. Switch between Overview, CPU, GPU, and Memory to focus on the information you need. The window supports compact desktop layouts, with scrolling for additional columns and longer details.
+
+## Features
+
+- Monitor process CPU, GPU time, physical footprint, and resident memory
+- Group an application and its observed descendants into one total row
+- Explore process relationships in a navigable chain
+- Follow CPU and GPU trends, memory usage, and process events in History
+- Pin up to eight processes for quick access and comparison
+- Search names, PIDs, parents, users, executable paths, and command lines
+- Sort columns and keep custom column widths, order, and visibility between launches
+- Pause, resume, refresh, and choose a 1-, 2-, or 5-second update interval
+- Follow the macOS light or dark appearance
+- Inspect processes without terminating them or changing their priority
+
+## Supported Platforms
+
+| OS | Support |
+| --- | --- |
+| macOS 13 or later | Supported |
+| Windows / Linux | Not available |
+
+GPU metrics depend on the operating system and GPU. A metric that cannot be read is shown as `—`.
+
+## Find Apps And Processes
+
+Use the Applications filter (`アプリ`) for an application-level view, or All Processes (`すべて`) to inspect individual processes. Search and resource tabs help you narrow the list.
+
+In Applications, each row includes the app and its observed descendants. For example, a demo app using 16% CPU with a renderer using 30% appears as one 46% total. The other filters and Chain show each process's own CPU usage. Do not add a parent total to its child values again.
+
+## Inspect Process Relationships
+
+Click the arrow beside a process, double-click its row, or press Return to open Chain (`チェーン`). Navigate between parents and children, then open Details (`詳細`) for executable information and the observed parent chain. Use `⌘[` and `⌘]` to go back and forward.
+
+![ProcessScope chain and details with fictional demo processes](docs/images/processscope-chain.jpg)
+
+The chain summary separates the selected process's own usage from the total including descendants. Parent relationships describe what was observed at sampling time; they do not reconstruct a process's original launcher.
+
+## Follow Usage Over Time
+
+Open History (`履歴`) from the sidebar or a process's context menu. Pin processes to keep up to eight targets available while comparing their usage and reviewing events.
+
+![ProcessScope history with fictional CPU, memory, and event data](docs/images/processscope-history.jpg)
+
+Pausing keeps the last values visible. On resume, measurement baselines reset before new usage rates are calculated. History covers observations made while the app is running.
+
+## Get Started
+
+Install Swift 5.9 or later and the macOS SDK / Command Line Tools, then build and open the app:
 
 ```sh
 git clone https://github.com/yaztak1227/processscope.git
@@ -13,30 +67,24 @@ cd processscope
 open dist/ProcessScope.app
 ```
 
-生成先は `dist/ProcessScope.app` です。ビルド時にはad-hoc署名を付けます。インストールや自動起動の登録は行いません。
+There are no external package dependencies. The build creates a locally ad-hoc-signed `dist/ProcessScope.app`. It does not install login items or background helpers.
 
-## 使い方
+After launching:
 
-- 「全般 / CPU / GPU / メモリ」で、確認する指標を切り替えます。
-- 「アプリ」では、アプリ本体と観測中の子プロセスを1行にまとめて合計を表示します。親子関係のあるアプリを別々の合計行として重複表示しません。
-- ほかの絞り込みとチェーンのCPU列は、各プロセス自身の使用率です。GPU・メモリの小計には子孫を含みます。合計と、その内訳の子プロセスをさらに加算しないでください。
-- 検索では、名前・PID・親・ユーザー・実行ファイル・コマンドラインを絞り込めます。
-- 行の矢印、ダブルクリック、Returnで、そのプロセスを中心とするチェーンを開きます。`⌘F` は検索、`⌘[` / `⌘]` は戻る / 進むです。
-- 行を選んで「詳細」を開くと、実行情報と観測された親チェーンを確認できます。右クリックから履歴表示やピン留めも利用できます。
-- 列見出しで並べ替え、列幅や順序を調整できます。調整した列設定は次回起動時にも引き継ぎます。
-- 更新間隔はメニューバーの「表示」から1秒・2秒・5秒を選べます。「一時停止 / 再開」で監視を切り替えます。
-- 画面下部はMac全体の使用状況です。個別プロセスの表示値を合算したものではありません。
+1. Choose Applications or All Processes.
+2. Select a resource tab and use search to find a target. `⌘F` focuses search.
+3. Select a row and open Details, Chain, or History.
+4. Adjust the update interval from the View (`表示`) menu, or pause monitoring when needed.
 
-## 数値の読み方
+## Reading The Metrics
 
-- プロセスのCPUは1コアを100%とするため、100%を超える場合があります。Mac全体のCPUは全コアを合わせて100%です。
-- GPU時間率は、対応する環境で取得できた累積時間から求める参考値です。Mac全体のGPU使用率とは別の指標で、OSやGPUによって取得できない場合があります。
-- Footprintはプロセスの物理メモリへの影響、RSSは常駐メモリ量です。共有ページなどの重複があるため、プロセス別の合計とMac全体の使用量は一致しません。
-- 取得できない値は `—`、一部だけ取得できた合計は `※` で示します。
-- 親子関係は採取時点で観測した情報です。過去の起動者や、終了した親プロセスまで復元するものではありません。
+- **Process CPU:** One logical core is 100%, so a multithreaded process can exceed 100%. Whole-Mac CPU uses all cores together as 100%.
+- **GPU:** Process GPU time rates are best-effort measurements, separate from the whole-Mac GPU meter. They are not a direct measure of device occupancy.
+- **Footprint / RSS:** Footprint describes physical memory impact; RSS describes resident memory. Shared pages can appear in multiple process totals, so their sum is not whole-Mac RAM usage.
+- **Missing values:** `—` means unavailable. `※` marks a total with only some values available.
 
-## プライバシー
+## Privacy
 
-監視情報はメモリ上で扱い、自動保存やネットワーク送信を行いません。管理者権限を要求せず、監視対象の終了や優先度変更も行いません。
+Process observations are kept in memory and are not automatically saved or sent over the network. The app does not request administrator privileges, terminate monitored processes, or change their priority.
 
-コマンドラインには、対象プロセスの引数に含まれる秘密情報が表示される場合があります。画面や診断出力を共有する際は、内容を確認してください。
+Command lines may contain sensitive arguments supplied to other applications. Check their contents before sharing a screen or diagnostic output.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "ProcessScope Release"
+  short_description: "Validate and publish ProcessScope version tags"
+  default_prompt: "Use $release-tag to prepare the next ProcessScope release and matching GitHub and GitLab tags."
