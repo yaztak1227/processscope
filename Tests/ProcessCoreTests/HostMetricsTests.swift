@@ -107,8 +107,10 @@ final class HostMetricsTests: XCTestCase {
     }
 
     func testVMInfo64Rev1PrefixAcceptsOlderResponseAndRejectsShortPrefix() {
-        XCTAssertLessThan(HostVMInfo64Layout.requiredCount, HostVMInfo64Layout.latestCount,
-                          "SDK 26 adds rev2 fields after the required macOS 13 prefix")
+        XCTAssertEqual(HostVMInfo64Layout.requiredCount, 38,
+                       "Mach ABI rev1 prefix is 152 bytes / 4-byte integer_t")
+        XCTAssertLessThanOrEqual(HostVMInfo64Layout.requiredCount, HostVMInfo64Layout.latestCount,
+                                 "An SDK may expose the rev1 prefix or append newer fields")
         XCTAssertTrue(HostVMInfo64Layout.hasRequiredPrefix(returnedCount: HostVMInfo64Layout.requiredCount))
         XCTAssertTrue(HostVMInfo64Layout.hasRequiredPrefix(returnedCount: HostVMInfo64Layout.latestCount))
         XCTAssertFalse(HostVMInfo64Layout.hasRequiredPrefix(returnedCount: HostVMInfo64Layout.requiredCount - 1))

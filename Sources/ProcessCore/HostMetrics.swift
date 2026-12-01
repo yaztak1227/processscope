@@ -182,12 +182,14 @@ final class HostMetricsSampler {
 }
 
 /// HOST_VM_INFO64_REV1_COUNT without relying on a C offsetof macro that the
-/// Swift importer does not expose. Rev1 ends immediately before swapped_count
-/// and includes every field consumed above through internal_page_count.
+/// Swift importer does not expose. The rev1 prefix ends after the stable
+/// total_uncompressed_pages_in_compressor field; newer SDKs may append fields.
 enum HostVMInfo64Layout {
     static let requiredCount: mach_msg_type_number_t = {
-        let offset = MemoryLayout<vm_statistics64_data_t>.offset(of: \.swapped_count)!
-        return mach_msg_type_number_t(offset / MemoryLayout<integer_t>.size)
+        let prefixEnd = MemoryLayout<vm_statistics64_data_t>.offset(
+            of: \.total_uncompressed_pages_in_compressor
+        )! + MemoryLayout<UInt64>.size
+        return mach_msg_type_number_t(prefixEnd / MemoryLayout<integer_t>.size)
     }()
 
     static let latestCount = mach_msg_type_number_t(
